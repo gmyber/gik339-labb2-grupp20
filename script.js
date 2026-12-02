@@ -1,17 +1,17 @@
 // Variabel 1
-const checkbox = document.getElementById("divStyle");
+const styleCheckbox = document.getElementById("divStyle");
 
 // Variabel 2
-const textfield = document.getElementsByClassName("textfield");
+const addTextfield = document.getElementsByClassName("textfield");
 
 // Variabel 3
-const button = document.querySelector("button");
+const removeButton = document.querySelector("button");
 
 // Variabel 4
 const finalDiv = document.getElementById("final");
 
 
-// Funktion från uppgift 5
+// Uppgift 5 Skapa en fördefinierad funktion
 function handleInput(event) {
     console.log(event.target);
 
@@ -20,20 +20,22 @@ function handleInput(event) {
     }
 }
 
+// Uppgift 6 Koppla eventlyssnare
 
-// Eventlyssnare för textfälten
-for (let field of textfield) {
+// Eventlyssnare till checkboxen
+styleCheckbox.addEventListener("change", function () {
+  const colorInput = document.getElementById("color");
+  if (colorInput) {
+    finalDiv.style.backgroundColor = colorInput.value;
+  }
+});
+
+// Eventlyssnare till textfälten
+for (const field of addTextfield) {
     field.addEventListener("input", handleInput);
 }
 
-
-// Eventlyssnare för checkboxen
-checkbox.addEventListener("change", function () {
-    finalDiv.style.backgroundColor = textfield[0].value;
-});
-
-
-// Eventlyssnare för knappen
-button.addEventListener("click", function () {
+// Eventlyssnare till knappen
+removeButton.addEventListener("click", function () {
     finalDiv.remove();
 });
